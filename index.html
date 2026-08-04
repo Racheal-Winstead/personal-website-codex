@@ -1,141 +1,97 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Racheal Winstead, an AI Cybersecurity Software Engineer." />
-    <title>Racheal Winstead — AI Cybersecurity Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
-    <style>
-      :root { --paper:#f8f3eb; --ink:#171615; --muted:#77736e; --sun:#d5a45e; --blue:#16557b; }
-      * { box-sizing:border-box; }
-      html { scroll-behavior:smooth; }
-      body { margin:0; background:#e8e0d5; color:var(--ink); font-family:"Libre Baskerville", Georgia, serif; }
-      a { color:inherit; }
-      .site { position:relative; max-width:1460px; margin:clamp(10px,2vw,28px) auto; background:var(--paper); border:3px solid var(--ink); overflow:hidden; }
-      .site::before { content:""; pointer-events:none; position:absolute; z-index:5; inset:10px; border:1px solid rgba(23,22,21,.22); }
-      .topbar { position:relative; z-index:9; padding:28px 70px 0; text-align:center; }
-      .eyebrow { font:500 10px/1 "DM Mono", monospace; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
-      .topbar h1 { margin:10px 0 0; color:#77736f; font-size:clamp(1.28rem,3.2vw,3.2rem); line-height:1.06; letter-spacing:-.075em; font-weight:700; }
-      .menu-toggle { width:46px; height:46px; position:absolute; top:20px; left:21px; z-index:20; border:1px solid var(--ink); border-radius:50%; background:var(--paper); display:grid; place-content:center; gap:5px; cursor:pointer; transition:background .25s,color .25s; }
-      .menu-toggle:hover, .menu-toggle:focus-visible { background:var(--ink); color:var(--paper); outline:0; }
-      .menu-toggle span { width:17px; height:1px; background:currentColor; display:block; transition:.25s; }
-      .menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(3px) rotate(45deg); }
-      .menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-3px) rotate(-45deg); }
-      .drawer { position:fixed; inset:0 auto 0 0; z-index:15; width:min(350px,86vw); padding:95px 42px 40px; background:#20201f; color:var(--paper); transform:translateX(-105%); transition:transform .42s cubic-bezier(.2,.8,.2,1); box-shadow:10px 0 30px rgba(0,0,0,.18); }
-      .drawer.open { transform:translateX(0); }
-      .drawer .eyebrow { color:#cfc7bd; }
-      .drawer nav { margin-top:44px; display:grid; gap:0; }
-      .drawer a { padding:18px 0; border-bottom:1px solid rgba(248,243,235,.35); text-decoration:none; font-size:1.38rem; transition:color .2s,padding .2s; }
-      .drawer a:hover, .drawer a:focus-visible { color:#e5b875; padding-left:9px; outline:0; }
-      .hero { min-height:720px; padding:80px clamp(30px,7vw,120px) 85px; display:grid; grid-template-columns:1fr minmax(280px,480px) 1fr; align-items:center; gap:20px; position:relative; }
-      .hero-note { align-self:center; padding-bottom:72px; position:relative; }
-      .script { font:600 clamp(2.65rem,5vw,5.7rem)/.88 "Caveat", cursive; letter-spacing:-.035em; }
-      .hero-note::after { content:""; position:absolute; width:130px; height:1px; right:-15px; bottom:52px; background:var(--ink); }
-      .hero-note::before { content:"✦"; position:absolute; right:98px; bottom:42px; background:var(--paper); z-index:1; padding:0 5px; font-size:18px; }
-      .portrait-wrap { width:min(100%,460px); aspect-ratio:1; margin:auto; border:1.5px solid var(--ink); border-radius:50%; padding:13px; background:#c8d8d0; box-shadow:0 0 0 13px var(--paper), 0 0 0 14px var(--ink); }
-      .portrait-wrap img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:37% 45%; display:block; filter:saturate(.85) contrast(1.04); }
-      .role { grid-column:1/-1; margin:-5px 0 0; text-align:center; font:500 11px/1.3 "DM Mono",monospace; letter-spacing:.2em; text-transform:uppercase; }
-      .hero-mark { align-self:end; margin:0 0 100px auto; color:var(--sun); font-size:clamp(4rem,9vw,9rem); line-height:1; }
-      section { position:relative; padding:clamp(76px,10vw,140px) clamp(30px,9vw,150px); border-top:1px solid var(--ink); }
-      .section-label { display:flex; align-items:center; gap:15px; margin-bottom:28px; font:500 10px/1 "DM Mono",monospace; letter-spacing:.2em; text-transform:uppercase; }
-      .section-label::before { content:""; width:35px; height:1px; background:currentColor; }
-      .about { text-align:center; }
-      .about h2 { max-width:980px; margin:0 auto 30px; font-size:clamp(2.1rem,4.8vw,5.1rem); line-height:1.08; letter-spacing:-.07em; }
-      .about p { max-width:800px; margin:auto; color:#4a4743; font-size:clamp(1rem,1.7vw,1.3rem); line-height:1.85; }
-      .resume-card,.connect-card { border:1.5px solid var(--ink); padding:clamp(28px,5vw,66px); background:rgba(255,255,255,.24); }
-      .resume-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:50px; border-bottom:1px solid var(--ink); padding-bottom:24px; }
-      h2 { font-size:clamp(2rem,4vw,4rem); letter-spacing:-.07em; margin:0; line-height:1.08; }
-      .resume-heading p { margin:0; font:500 10px/1.4 "DM Mono",monospace; letter-spacing:.15em; text-transform:uppercase; }
-      .resume-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:55px 80px; }
-      .entry { padding-bottom:27px; margin-bottom:27px; border-bottom:1px solid rgba(23,22,21,.22); }
-      .entry:last-child { border-bottom:0; }
-      .entry h3 { font-size:1.16rem; line-height:1.4; margin:0 0 7px; }
-      .place { color:var(--muted); font-size:.84rem; line-height:1.55; margin:0 0 15px; }
-      ul { margin:0; padding-left:19px; font-size:.9rem; line-height:1.8; }
-      .skills { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; }
-      .skills li { padding:8px 11px; border:1px solid var(--ink); font:500 10px/1.2 "DM Mono",monospace; letter-spacing:.04em; }
-      .education { margin-top:60px; padding-top:30px; border-top:1px solid var(--ink); }
-      .education h3 { font-size:1.4rem; margin:0 0 20px; }
-      .education p { max-width:780px; white-space:pre-line; font-size:.92rem; line-height:1.8; }
-      .projects { background:#f1e9dc; }
-      .projects-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:45px; }
-      .projects-head p { max-width:370px; margin:0; font-size:.92rem; line-height:1.65; color:#59544e; }
-      .project-grid { display:grid; grid-template-columns:1.13fr .87fr; gap:25px; }
-      .project { background:var(--paper); border:1.5px solid var(--ink); overflow:hidden; display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease; }
-      .project:hover { transform:translateY(-8px); box-shadow:9px 9px 0 var(--ink); }
-      .project-image { aspect-ratio:1.34; overflow:hidden; border-bottom:1.5px solid var(--ink); background:#ddd; }
-      .project-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .65s ease; }
-      .project:hover img { transform:scale(1.05); }
-      .project-body { padding:30px; display:flex; flex-direction:column; flex:1; }
-      .number { margin-bottom:18px; font:500 10px/1 "DM Mono",monospace; letter-spacing:.18em; color:var(--muted); }
-      .project h3 { margin:0 0 14px; font-size:clamp(1.35rem,2.4vw,2rem); letter-spacing:-.06em; }
-      .project p { margin:0 0 28px; font-size:.92rem; line-height:1.7; color:#59544e; }
-      .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; }
-      .button { padding:11px 15px; border:1px solid var(--ink); font:500 10px/1 "DM Mono",monospace; letter-spacing:.08em; text-decoration:none; text-transform:uppercase; transition:background .25s,color .25s; }
-      .button:hover,.button:focus-visible { background:var(--ink); color:var(--paper); outline:0; }
-      .connect-card { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; }
-      .connect-title .script { font-size:clamp(3.5rem,7vw,6.5rem); }
-      .connect-title p { margin:20px 0 0; font-size:.94rem; line-height:1.7; }
-      .contact-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink); }
-      .contact-list li { padding:13px 0; border-bottom:1px solid rgba(23,22,21,.38); display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:.88rem; }
-      .contact-list a { text-decoration:none; border-bottom:1px solid var(--ink); }
-      .contact-list a:hover { color:var(--blue); }
-      footer { padding:30px clamp(30px,9vw,150px); border-top:1px solid var(--ink); display:flex; justify-content:space-between; gap:20px; font:500 10px/1.5 "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
-      .reveal { opacity:0; transform:translateY(24px); transition:opacity .75s ease, transform .75s ease; }
-      .reveal.visible { opacity:1; transform:none; }
-      @media (max-width:760px) { .site { margin:0; border-width:2px; } .site::before{inset:6px}.topbar{padding:78px 24px 0}.menu-toggle{top:18px;left:18px}.hero{min-height:auto; padding:70px 35px 70px; grid-template-columns:1fr; gap:42px}.hero-note{padding:0;text-align:center}.hero-note::before,.hero-note::after,.hero-mark{display:none}.portrait-wrap{width:min(80vw,380px)}.role{grid-column:auto;margin:-10px 0 0}.resume-grid,.project-grid,.connect-card{grid-template-columns:1fr}.projects-head,.resume-heading{align-items:start;flex-direction:column}.project-grid{gap:22px}.connect-card{gap:35px}footer{flex-direction:column}.contact-list li{align-items:flex-start;flex-direction:column;gap:5px} }
-      @media (prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important} .reveal{opacity:1;transform:none} }
-    </style>
-  </head>
-  <body>
-    <main class="site">
-      <button class="menu-toggle" aria-label="Open navigation menu" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
-      <aside class="drawer" id="site-menu" aria-label="Site navigation">
-        <p class="eyebrow">Navigate</p><nav><a href="#about">About Me</a><a href="#resume">Resume</a><a href="#projects">Projects</a><a href="#connect">Let's Connect</a></nav>
-      </aside>
-      <header class="topbar"><p class="eyebrow">Portfolio · 2026</p><h1>AI Cybersecurity Software Engineer</h1></header>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-note"><div class="script">Building<br />Community<br />with AI</div></div>
-        <div class="portrait-wrap"><img src="assets/racheal-winstead.png" alt="Racheal Winstead smiling in glasses" /></div>
-        <div class="hero-mark" aria-hidden="true">✦</div>
-        <p class="role" id="hero-title">AI Cybersecurity Software Engineer</p>
-      </section>
-      <section class="about reveal" id="about" aria-labelledby="about-title">
-        <p class="section-label">01 / About</p><h2 id="about-title">Hi! My name is<br />Racheal Winstead.</h2>
-        <p>I bring critical thinking that enables quick assessment of complex situations and confident decision-making. My communication style is intentional, empathetic, and focused, allowing me to build trust with diverse communities while delivering information clearly and effectively. I also bring resourcefulness, persistence, and a commitment to exploring every possible solution so my team can move forward with confidence.</p>
-      </section>
-      <section id="resume" aria-labelledby="resume-title">
-        <p class="section-label">02 / Resume</p>
-        <article class="resume-card reveal"><div class="resume-heading"><h2 id="resume-title">Experience &amp;<br />education</h2><p>Analytical • People-first • Always learning</p></div>
-          <div class="resume-grid"><div><div class="entry"><h3>Customer Service Representative</h3><p class="place">NYC 311 · September 2017–Present</p><ul><li>Navigate multiple government software systems</li><li>Interpret regulations and city policies</li><li>Protect confidential information</li><li>Troubleshoot complex requests</li><li>Document interactions accurately in high-volume environments</li><li>Identify service improvement opportunities</li></ul></div><div class="entry"><h3>Distribution Center Associate</h3><p class="place">City Harvest · 2014–2017</p><ul><li>Inventory coordination</li><li>Workflow optimization</li><li>Team collaboration</li><li>Quality assurance and data tracking</li></ul></div><div class="entry"><h3>Raw Material Handler / Pump Operator</h3><p class="place">Parago Pharmaceuticals · 2012–2014</p><ul><li>Regulatory compliance and precision manufacturing</li><li>Documentation and risk management</li><li>Process control and safety procedures</li></ul></div></div>
-          <div><div class="entry"><h3>Relevant Skills</h3><ul class="skills"><li>Secure Information Handling</li><li>Critical Thinking</li><li>Decision Making</li><li>Human-Computer Interaction</li><li>Process Analysis</li><li>Data Accuracy</li></ul></div><div class="entry"><h3>Professional Development</h3><p class="place">Pursuit · Artificial Intelligence &amp; Software Development</p><ul><li>AI Fundamentals &amp; Prompt Engineering</li><li>Software Development &amp; Cybersecurity Concepts</li><li>Ethical AI, Git &amp; Command Line</li><li>Professional Development</li></ul></div></div></div>
-          <div class="education"><h3>Education</h3><p>New York City College of Technology, Brooklyn, NY — 2014
-Bachelor of Applied Science (BASc), Legal Studies · G.P.A. 3.26 · Cum Laude
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Racheal Winstead — Portfolio</title>
+  <meta name="description" content="Racheal Winstead — AI Cybersecurity Software Engineer. Portfolio, resume, and contact." />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="outer-frame">
+    <header class="site-header">
+      <h1 class="title">AI Cybersecurity Software Engineer</h1>
+    </header>
 
-Bronx Community College, Bronx, NY — 2011
-Associate of Science (AS), Paralegal Studies · G.P.A. 3.6 · Dean’s List
+    <main class="hero">
+      <div class="subheader-band">
+        <div class="subleft">
+          <div class="floral-text">Building Community with AI</div>
+        </div>
+        <nav class="subright" aria-label="Main menu">
+          <a class="menu-item" href="#about">About Me</a>
+          <a class="menu-item" href="#resume">Resume</a>
+          <a class="menu-item" href="#projects">Projects</a>
+          <a class="menu-item" href="#contact">Let's Connect</a>
+        </nav>
+      </div>
 
-State University of New York E.O.C, Bronx, NY — 2006
-Completed Executive Assistant Training Program</p></div>
-        </article>
-      </section>
-      <section class="projects" id="projects" aria-labelledby="projects-title"><p class="section-label">03 / Projects</p><div class="projects-head"><h2 id="projects-title">Ideas with<br />human impact.</h2><p>Explorations at the intersection of emerging technology, careful systems thinking, and community-centered design.</p></div>
-        <div class="project-grid"><article class="project reveal"><div class="project-image"><img src="assets/community-ai.png" alt="A robotic hand reaching forward among illustrated community hands" /></div><div class="project-body"><span class="number">01 / Featured exploration</span><h3>Building Community with AI</h3><p>Exploring the intersection of artificial intelligence, cybersecurity, ethical design, and community-centered technology through innovative software projects.</p><div class="buttons"><a class="button" href="#connect">View Project</a><a class="button" href="#connect">GitHub</a></div></div></article>
-        <article class="project reveal"><div class="project-image"><img src="assets/ethical-ai.png" alt="An eclipse over a mountain landscape with a small community church" /></div><div class="project-body"><span class="number">02 / In development</span><h3>Thoughtful Technology</h3><p>A study in resilient, secure digital spaces: technology that gives people clarity, agency, and room to thrive.</p><div class="buttons"><a class="button" href="#connect">Learn More</a></div></div></article></div>
-      </section>
-      <section id="connect" aria-labelledby="connect-title"><p class="section-label">04 / Let's connect</p><article class="connect-card reveal"><div class="connect-title"><div class="script" id="connect-title">Let's build<br />something good.</div><p>Racheal Winstead<br />AI Cybersecurity Software Engineer<br />Bronx, NY</p></div><ul class="contact-list"><li><span>Email</span><a href="mailto:racheal.winstead@pursuit.org">racheal.winstead@pursuit.org</a></li><li><span>Phone</span><a href="tel:+16464011153">(646) 401-1153</a></li><li><span>GitHub</span><span>Coming Soon</span></li><li><span>Portfolio</span><span>Coming Soon</span></li><li><span>LinkedIn</span><span>Coming Soon</span></li></ul></article></section>
-      <footer><span>© Racheal Winstead</span><span>Built with curiosity &amp; intention</span></footer>
+      <div class="hero-content">
+        <div class="photo-panel">
+          <div class="brick-frame" id="profile-frame">
+            <img src="assets/profile.jpg" alt="Racheal Winstead profile" class="profile-pic" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');" />
+            <div class="photo-placeholder">Photo</div>
+          </div>
+        </div>
+        <section id="about" class="about-panel">
+          <div class="about-avatar"></div>
+          <div class="about-text">
+            <h2>Hi! I'm Racheal Winstead</h2>
+            <p>Proficient in Microsoft Word, Excel, and PowerPoint, SAP, LEXISNEXIS, and Westlaw. Skilled in Law Library research and legal analysis.</p>
+            <p>As a legal assistant and operations professional, I bring experience with document preparation, case file management, intake coordination, and inventory systems.</p>
+            <ul>
+              <li>Law library research and legal analysis</li>
+              <li>Document drafting and court filing preparation</li>
+              <li>Inventory, data entry, and SAP workflow</li>
+              <li>Client communication and team collaboration</li>
+            </ul>
+          </div>
+        </section>
+      </div>
     </main>
-    <script>
-      const toggle=document.querySelector('.menu-toggle'), drawer=document.querySelector('.drawer');
-      function closeMenu(){drawer.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu')}
-      toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';drawer.classList.toggle('open',!open);toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Open navigation menu':'Close navigation menu')});
-      drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-      const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('visible');observer.unobserve(item.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-    </script>
-  </body>
+
+    <section id="resume" class="section resume">
+      <h2>Resume</h2>
+      <p><a href="assets/resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a></p>
+      <p class="resume-note">If you want to replace this resume, drop your updated PDF into <code>assets/resume.pdf</code>.</p>
+    </section>
+
+    <section id="projects" class="section projects">
+      <h2>Projects</h2>
+      <p>This area will list featured projects. Sample project pages live in the <code>projects/</code> folder.</p>
+      <ul>
+        <li><a href="projects/sample-project.html">Sample Project</a></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let's Connect</h2>
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+      <form action="https://formspree.io/f/your-form-id" method="POST">
+        <label for="name">Name</label>
+        <input id="name" name="name" required />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; Racheal Winstead</p>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
 </html>
